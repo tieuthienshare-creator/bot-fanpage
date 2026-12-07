@@ -1,0 +1,13 @@
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Data");
+  sheet.appendRow([data.thoi_gian, data.psid, data.ten, data.sdt, data.dia_chi, data.nhu_cau, "Mới"]);
+  return ContentService.createTextOutput("OK");
+}
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("KienThuc");
+  var rows = sheet.getDataRange().getValues();
+  var kb = [];
+  for (var i = 1; i < rows.length; i++) { kb.push({cau_hoi: rows[i][0], cau_tra_loi: rows[i][1]}); }
+  return ContentService.createTextOutput(JSON.stringify(kb)).setMimeType(ContentService.MimeType.JSON);
+}
